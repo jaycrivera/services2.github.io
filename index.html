@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cliqly · Services Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #08080A;
+    --card:    #131318;
+    --card2:   #18181F;
+    --border:  #222229;
+    --border2: #2E2E38;
+    --muted:   #5C5C6E;
+    --dim:     #8888A0;
+    --light:   #C0C0D4;
+    --white:   #EEEEF6;
+    --accent:  #7C5DF0;
+    --accent2: #A98EF8;
+    --grad:    linear-gradient(135deg, #7C5DF0 0%, #A98EF8 100%);
+    --glow:    rgba(124,93,240,0.12);
+  }
+
+  html, body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    color: var(--white);
+  }
+  .logo-dot { color: var(--accent2); }
+  .header-right { text-align: right; }
+  .header-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: var(--glow);
+    border: 1px solid rgba(124,93,240,0.25);
+    border-radius: 4px;
+    padding: 3px 9px;
+    margin-bottom: 5px;
+  }
+  .header-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* HERO */
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    color: var(--white);
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-desc {
+    max-width: 280px;
+    flex-shrink: 0;
+    font-size: 11.5px;
+    color: var(--dim);
+    line-height: 1.65;
+    text-align: right;
+    border-left: 1px solid var(--border2);
+    padding-left: 20px;
+  }
+
+  /* WHY BAND */
+  .why-band {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .why-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 13px 11px;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad);
+    opacity: 0.55;
+  }
+  .why-icon { font-size: 14px; margin-bottom: 6px; display: block; line-height: 1; }
+  .why-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .why-body { font-size: 9.5px; color: var(--dim); line-height: 1.55; }
+  .why-body strong { color: var(--light); font-weight: 600; }
+
+  /* MARKETS */
+  .markets {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    flex-wrap: wrap;
+  }
+  .markets-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-right: 2px;
+  }
+  .market-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--light);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .markets-sep { flex: 1; height: 1px; background: var(--border); min-width: 20px; }
+  .markets-note { font-size: 9px; color: var(--muted); text-align: right; flex-shrink: 0; max-width: 280px; line-height: 1.5; }
+
+  /* SECTION LABEL */
+  .section-label { display: flex; align-items: center; gap: 10px; }
+  .section-label-text {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .section-label-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* PILLARS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+  .pillar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .pillar-head {
+    padding: 10px 10px 9px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card2);
+    position: relative;
+  }
+  .pillar-head::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad);
+  }
+  .pillar-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    opacity: 0.75;
+    margin-bottom: 5px;
+  }
+  .pillar-icon { font-size: 15px; display: block; margin-bottom: 4px; line-height: 1; }
+  .pillar-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.2px;
+    margin-bottom: 4px;
+    line-height: 1.15;
+    word-break: break-word;
+  }
+  .pillar-tagline {
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1.45;
+    word-wrap: break-word;
+  }
+  .pillar-body {
+    padding: 7px 8px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+  }
+  .svc {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--light);
+    line-height: 1.4;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    display: block;
+    width: 100%;
+    transition: background 0.15s;
+  }
+  .svc:hover {
+    background: rgba(124,93,240,0.08);
+    border-color: rgba(124,93,240,0.2);
+    color: var(--white);
+  }
+
+  /* FOOTER */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border2);
+  }
+  .footer-left { display: flex; align-items: center; gap: 14px; }
+  .footer-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--white);
+  }
+  .footer-sep { width: 1px; height: 14px; background: var(--border2); }
+  .footer-meta { font-size: 10px; color: var(--muted); }
+  .footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--grad);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="logo">cliqly<span class="logo-dot">.</span></div>
+    <div class="header-right">
+      <div class="header-tag">🤖 AI-Driven Marketing Consulting</div>
+      <div class="header-sub">Services Overview &nbsp;·&nbsp; cliqly.io</div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Not an agency.<br><em>A team that's already</em><br>solved your problems.</h1>
+    <p class="hero-desc">cliqly connects businesses with Filipino marketing specialists in AI, data analytics, HubSpot, and Salesforce. Seasoned practitioners. Low turnover. Consistent delivery. Seven capability pillars, one integrated system.</p>
+  </div>
+
+  <div class="why-band">
+    <div class="why-card">
+      <span class="why-icon">🇵🇭</span>
+      <div class="why-title">Filipino Expertise</div>
+      <div class="why-body">We harness the <strong>strong work ethic, adaptability, and excellence</strong> of Filipino marketing professionals to drive your business forward.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔒</span>
+      <div class="why-title">Low Turnover, High Continuity</div>
+      <div class="why-body">We invest in our people's <strong>growth, wellbeing, and belonging.</strong> You work with professionals who know your business long-term, not someone new every quarter.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">⚡</span>
+      <div class="why-title">Seasoned Practitioners</div>
+      <div class="why-body">Not generalists learning on your budget. <strong>Experienced specialists</strong> in digital marketing, AI, data analytics, HubSpot, and Salesforce MC.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🎯</span>
+      <div class="why-title">Tailored to Your Goals</div>
+      <div class="why-body">Whether scaling a startup or optimizing an enterprise stack, we deliver <strong>solutions built around your operations</strong>, not off-the-shelf playbooks.</div>
+    </div>
+  </div>
+
+  <div class="markets">
+    <div class="markets-label">Serving</div>
+    <div class="market-pill">🇺🇸 United States</div>
+    <div class="market-pill">🇦🇺 Australia</div>
+    <div class="market-pill">🇬🇧 UK &amp; EMEA</div>
+    <div class="markets-sep"></div>
+    <div class="markets-note">People-first company. Empowered professionals. Committed for the long haul.</div>
+  </div>
+
+  <div class="section-label">
+    <div class="section-label-text">Seven Capability Pillars</div>
+    <div class="section-label-line"></div>
+  </div>
+
+  <div class="pillars">
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-num">01</div>
+        <span class="pillar-icon">🧠</span>
+        <div class="pillar-name">Strategize</div>
+        <div class="pillar-tagline">AI-first strategy that rewires how your marketing operates</div>
+      </div>
+      <div class="pillar-body">
+        <div class="svc">Marketing Stack Audit</div>
+        <div class="svc">Automation Design</div>
+        <div class="svc">Brand Messaging &amp; Positioning</div>
+        <div class="svc">Persona &amp; ICP Definition</div>
+        <div class="svc">Digital Marketing Strategy</div>
+        <div class="svc">Go-To-Market Consulting</div>
+        <div class="svc">RevOps Audit &amp; Optimization</div>
+        <div class="svc">Data Governance Framework</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-num">02</div>
+        <span class="pillar-icon">✍️</span>
+        <div class="pillar-name">Generate</div>
+        <div class="pillar-tagline">AI-native content creation across every format and channel</div>
+      </div>
+      <div class="pillar-body">
+        <div class="svc">LinkedIn Content Engine</div>
+        <div class="svc">Website Content System</div>
+        <div class="svc">UX Copy &amp; Design</div>
+        <div class="svc">Video Production</div>
+        <div class="svc">Use Case Assets</div>
+        <div class="svc">KOL Post Engine</div>
+        <div class="svc">Field Asset Production</div>
+        <div class="svc">Podcast &amp; Audio Content</div>
+        <div class="svc">Infographic &amp; Data Viz</div>
+        <div class="svc">Image &amp; Creative Production</div>
+        <div class="svc">Case Study Development</div>
+        <div class="svc">Newsletter Engine</div>
+        <div class="svc">Thought Leadership Engine</div>
+        <div class="svc">Copywriting Engine</div>
+        <div class="svc">Email Marketing Engine</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-num">03</div>
+        <span class="pillar-icon">🚀</span>
+        <div class="pillar-name">Perform</div>
+        <div class="pillar-tagline">Autonomous campaign execution across every paid channel</div>
+      </div>
+      <div class="pillar-body">
+        <div class="svc">LinkedIn Ads Engine</div>
+        <div class="svc">Google Ads Optimization</div>
+        <div class="svc">Facebook Campaign Engine</div>
+        <div class="svc">YouTube Ad Production</div>
+        <div class="svc">Programmatic Display &amp; Retargeting</div>
+        <div class="svc">X (Twitter) Ad Engine</div>
+        <div class="svc">TikTok Campaign Engine</div>
+        <div class="svc">ABM Execution Engine</div>
+        <div class="svc">Social Media Marketing Engine</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-num">04</div>
+        <span class="pillar-icon">📡</span>
+        <div class="pillar-name">Rank</div>
+        <div class="pillar-tagline">Visibility engineered for AI search, generative engines, and LLMs</div>
+      </div>
+      <div class="pillar-body">
+        <div class="svc">Answer Engine Optimization</div>
+        <div class="svc">Generative Engine Optimization</div>
+        <div class="svc">LLM Recommendation Optimization</div>
+        <div class="svc">Brand Entity Building</div>
+        <div class="svc">Structured Data &amp; Schema</div>
+        <div class="svc">Voice Search Optimization</div>
+        <div class="svc">SEO Strategy &amp; Execution</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-num">05</div>
+        <span class="pillar-icon">🎯</span>
+        <div class="pillar-name">Enable</div>
+        <div class="pillar-tagline">Intelligent GTM assets that move deals and activate partners</div>
+      </div>
+      <div class="pillar-body">
+        <div class="svc">Sales Enablement Assets</div>
+        <div class="svc">Channel Sales Enablement</div>
+        <div class="svc">Customer Advocacy Engine</div>
+        <div class="svc">Partner Co-Marketing Assets</div>
+        <div class="svc">Battle Cards &amp; Competitive Intel</div>
+        <div class="svc">Product Launch Playbooks</div>
+        <div class="svc">Event Marketing Assets</div>
+        <div class="svc">Demo Script &amp; Video Production</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-num">06</div>
+        <span class="pillar-icon">📊</span>
+        <div class="pillar-name">Intelligence</div>
+        <div class="pillar-tagline">Predictive analytics and data systems that drive decisions</div>
+      </div>
+      <div class="pillar-body">
+        <div class="svc">Marketing Attribution Dashboard</div>
+        <div class="svc">Competitor &amp; Market Intelligence</div>
+        <div class="svc">Lead Scoring &amp; ICP Matching</div>
+        <div class="svc">CRM Enrichment &amp; Hygiene</div>
+        <div class="svc">Data Analytics &amp; BI</div>
+        <div class="svc">AI Integration Consulting</div>
+      </div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-num">07</div>
+        <span class="pillar-icon">⚙️</span>
+        <div class="pillar-name">Ops</div>
+        <div class="pillar-tagline">The operational backbone that makes your revenue engine run</div>
+      </div>
+      <div class="pillar-body">
+        <div class="svc">HubSpot Onboarding &amp; Optimization</div>
+        <div class="svc">HubSpot RevOps Configuration</div>
+        <div class="svc">Salesforce MC Integration</div>
+        <div class="svc">Automation Hub Implementation</div>
+        <div class="svc">Reporting Hub &amp; Dashboard Build</div>
+        <div class="svc">Breeze &amp; AI Hub Activation</div>
+        <div class="svc">CRM, Commerce &amp; Service Hub Audit</div>
+        <div class="svc">Add-ons &amp; Integration Management</div>
+        <div class="svc">Account &amp; Asset Cleanup</div>
+        <div class="svc">Newsletter Implementation</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <div class="footer-logo">cliqly<span class="logo-dot">.</span></div>
+      <div class="footer-sep"></div>
+      <div class="footer-meta">cliqly.io &nbsp;·&nbsp; linkedin.com/company/marketingagencyph</div>
+    </div>
+    <a class="footer-cta" href="https://cliqly.io">Book a Consultation &rarr;</a>
+  </footer>
+
+</div>
+</body>
+</html>
